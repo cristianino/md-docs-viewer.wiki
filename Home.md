@@ -1,18 +1,18 @@
 # mdocs
 
-`mdocs` convierte archivos Markdown en un **sitio web** con tu marca, un **PDF navegable** y un **`.drawio`** con los diagramas Mermaid editables. Es un solo binario en Go que funciona sin conexión.
+`mdocs` turns Markdown files into a branded **website**, a **navigable PDF** and a **`.drawio`** file with editable Mermaid diagrams. It is a single Go binary that works offline, and it is designed to be driven by AI agents as a skill.
 
-El README tiene el resumen de uso. Aquí está el detalle:
+The README has the usage summary. The details are here:
 
-| Página | Contenido |
+| Page | Contents |
 |---|---|
-| [[Instalación]] | Compilar, Chrome/Chromium, Windows |
-| [[Configuración]] | `brand.config.json`, `docs.config.json`, logo y colores |
-| [[Visor]] | Índice general, «En esta página», `[TOC]` y URLs |
-| [[Despliegue]] | Sitio estático, VPS, Docker, AWS Lambda y opciones del servidor |
-| [[Comandos]] | Cada comando con sus flags, valores por defecto y qué archivos toca |
-| [[Exportar PDF]] | Cómo se arma el PDF: marcadores, índice, páginas, enlaces |
-| [[Exportar draw.io]] | Formas nativas vs imagen, por tipo de diagrama |
-| [[Guía para IAs]] | Cómo un agente debe operar un proyecto mdocs |
-| [[Plantillas]] | Sobrescribir el HTML del visor y del PDF |
-| [[Desarrollo]] | Arquitectura del código, pruebas y flujo de ramas |
+| [[AI Agents]] | Using mdocs as a skill (Claude Code, claude.ai) and with other agents |
+| [[Installation]] | Releases, building from source, Chrome/Chromium |
+| [[Configuration]] | `brand.config.json`, `docs.config.json`, logo and colors |
+| [[Commands]] | Every command with its flags, defaults and the files it touches |
+| [[Viewer]] | General index, "On this page", `[TOC]` and URLs |
+| [[PDF Export]] | How the PDF is built: bookmarks, table of contents, page numbers, links |
+| [[draw.io Export]] | Native shapes vs. images, by diagram type |
+| [[Deployment]] | Static site, VPS, Docker, AWS Lambda and server options |
+| [[Templates]] | Overriding the viewer and PDF HTML |
+| [[Development]] | Code layout, tests, CI, releases and branching |
