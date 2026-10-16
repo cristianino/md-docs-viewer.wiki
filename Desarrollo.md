@@ -51,6 +51,13 @@ Contenido de cada paquete (`mdocs_<versión>_<os>_<arch>.tar.gz`, o `.zip` en Wi
 
 Para generar un paquete en local: `scripts/package.sh v1.0.0 windows amd64` (deja el `.zip` en `release/`).
 
+## Dependencias
+
+Dependabot abre PRs una vez al mes, para los módulos Go y para las GitHub Actions. Esos PRs pasan por el mismo CI y se mergean solo si quedan en verde.
+- `github.com/chromedp/*` llega en **un solo PR**: actualizar chromedp sin cdproto, o al revés, rompe la compilación.
+- Las actions también llegan agrupadas en un PR.
+- Si una dependencia exige una versión más nueva de Go, Dependabot la sube en `go.mod`. El CI y el `Dockerfile` (`GOTOOLCHAIN=auto`) siguen esa versión.
+
 ## Ramas y commits
 
 Desarrollo basado en tronco (trunk-based) sobre `master`, sin gitflow:

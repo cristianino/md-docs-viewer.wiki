@@ -2,7 +2,7 @@
 
 ## Compilar
 
-Requiere Go 1.24 o superior.
+Requiere Go 1.25 o superior.
 
 ```bash
 git clone https://github.com/cristianino/md-docs-viewer.git
