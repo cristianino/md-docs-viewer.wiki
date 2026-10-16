@@ -38,11 +38,23 @@ Sin `--yes` pregunta solo los campos que no pasaste por flag. Si stdin no es una
 
 ## mdocs serve
 
-| Flag | Default |
-|---|---|
-| `-p, --port` | `3000` (o `PORT` si no pasas el flag) |
+| Flag | Variable | Default |
+|---|---|---|
+| `--host` | `MDOCS_HOST` | `""` (todas las interfaces) |
+| `-p, --port` | `PORT` | `3000` |
+| `--base-path` | `MDOCS_BASE_PATH` | `""` |
+| `--exports` | `MDOCS_EXPORTS` | `live` (`static`, `off`) |
+| `--dist` | `MDOCS_DIST` | `dist` |
 
-Rutas: `/doc/{id}`, `/pdf`, `/drawio[?mode=image]`, `/print[?part=cover\|body]`, `/files/...`, `/logo.svg`. Relee los `.md`, las configs y las plantillas en cada request, así que no hace falta reiniciar.
+Si das flag y variable, gana el flag. Relee los `.md`, las configs y las plantillas en cada request, así que no hace falta reiniciar. Rutas en [[Visor]]; modos de exportación, caché, `/healthz` y cierre limpio en [[Despliegue]].
+
+## mdocs export
+
+Genera un sitio estático con el PDF y el `.drawio` ya incluidos. Flags y estructura en [[Despliegue]].
+
+## mdocs healthcheck
+
+`GET http://127.0.0.1:$PORT/healthz` (o `--url`). Sale con 0 si responde 200 y con 1 si no. Sirve para el `HEALTHCHECK` de Docker en imágenes sin curl.
 
 ## mdocs build [pdf|drawio|all]
 

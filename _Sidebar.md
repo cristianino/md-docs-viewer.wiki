@@ -3,6 +3,8 @@
 - [[Inicio|Home]]
 - [[Instalación]]
 - [[Configuración]]
+- [[Visor]]
+- [[Despliegue]]
 - [[Comandos]]
 - [[Exportar PDF]]
 - [[Exportar draw.io]]

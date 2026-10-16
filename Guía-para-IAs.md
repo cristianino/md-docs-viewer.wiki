@@ -10,6 +10,7 @@ mdocs context --json          # 1. entender: docs, títulos/anclas reales, diagr
 mdocs add docs/nuevo.md --title "Nuevo" --position 2   # 3. registrar si hay archivo nuevo
 mdocs check --json            # 4. validar (exit 1 = errores)
 mdocs build all --json        # 5. generar entregables y leer qué salió nativo o imagen
+mdocs export -o site --json   # 6. (opcional) sitio estático para publicar
 ```
 
 Propiedades útiles para automatizar:

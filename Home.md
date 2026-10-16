@@ -8,6 +8,8 @@ El README tiene el resumen de uso. Aquí está el detalle:
 |---|---|
 | [[Instalación]] | Compilar, Chrome/Chromium, Windows |
 | [[Configuración]] | `brand.config.json`, `docs.config.json`, logo y colores |
+| [[Visor]] | Índice general, «En esta página», `[TOC]` y URLs |
+| [[Despliegue]] | Sitio estático, VPS, Docker, AWS Lambda y opciones del servidor |
 | [[Comandos]] | Cada comando con sus flags, valores por defecto y qué archivos toca |
 | [[Exportar PDF]] | Cómo se arma el PDF: marcadores, índice, páginas, enlaces |
 | [[Exportar draw.io]] | Formas nativas vs imagen, por tipo de diagrama |
