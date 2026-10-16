@@ -37,7 +37,7 @@ Es una lista ordenada. El orden de la lista es el orden en la barra lateral, en 
 | `title` | Barra lateral, índice y cabecera de sección del PDF |
 | `subtitle` | Opcional |
 
-Para no editarlo a mano: `mdocs add`, `mdocs remove` y `mdocs list` (ver [[Comandos]]).
+Para no editarlo a mano: `mdocs new`, `delete`, `add`, `index`, `remove` y `list` (ver [[Comandos]]).
 
 ## Logo y colores
 
