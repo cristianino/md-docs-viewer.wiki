@@ -79,7 +79,7 @@ mdocs serve --host 127.0.0.1 --port 8080 --base-path /docs
 
 ```bash
 docker build -t mdocs .                       # completa, con Chromium
-docker build -t mdocs:slim --target slim .    # distroless, sin Chrome (~10 MB)
+docker build -t mdocs:slim --target slim .    # distroless, sin Chrome (~20 MB)
 docker run -p 8080:8080 -v "$PWD:/work:ro" mdocs
 ```
 
