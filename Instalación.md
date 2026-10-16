@@ -40,4 +40,4 @@ export MDOCS_CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
 mdocs build --chrome /usr/bin/chromium
 ```
 
-Para los marcadores del PDF hace falta Chrome 125 o más reciente, que trae `generateDocumentOutline`. Con una versión más antigua el PDF se genera igual, pero sin marcadores ni números de página en el índice.
+Para los marcadores del PDF hace falta un Chrome reciente (de 2024 en adelante), que soporta `generateDocumentOutline`. Con una versión más antigua el PDF se genera igual, pero sin marcadores ni números de página en el índice.
