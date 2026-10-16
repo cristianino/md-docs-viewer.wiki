@@ -68,18 +68,67 @@ Arranca un servidor temporal en `127.0.0.1:<puerto libre>`, genera los archivos 
 
 El objetivo por defecto es `all`. Si no hay diagramas, `all` omite el `.drawio` con un aviso, mientras que `drawio` falla. Los nombres son `{empresa}-{titulo}-{AAAA-MM-DD}.pdf` y `{empresa}-{titulo}-diagramas-{AAAA-MM-DD}.drawio`, sin tildes y en minúsculas.
 
-## mdocs add <archivo.md>
+## Gestión de páginas
 
-Registra un documento en `docs.config.json`. Si el archivo no existe, lo crea con `# {title}`.
+| Quiero… | Comando | Toca el `.md` | Toca `docs.config.json` |
+|---|---|---|---|
+| Crear una página nueva | `mdocs new "<título>"` | crea | agrega |
+| Registrar un `.md` que ya existe | `mdocs add <archivo.md>` | lo crea solo si falta | agrega |
+| Registrar todos los `.md` sueltos | `mdocs index` | — | agrega |
+| Limpiar entradas sin archivo | `mdocs index --prune` | — | quita |
+| Sacar del índice sin borrar | `mdocs remove <id>` | — | quita |
+| Eliminar la página | `mdocs delete <id>` | **borra** | quita |
+
+## mdocs new "<título>"
+
+Crea el `.md` con `# {título}`, el subtítulo como primer párrafo y una sección `## Contenido`, y lo registra.
 
 | Flag | Default |
 |---|---|
-| `--id` | Nombre del archivo sin número inicial ni extensión (`02-guia.md` → `guia`) |
-| `--title` | Primer `# ` del archivo; si no hay, el id con mayúscula inicial |
+| `--file` | `{dir}/NN-{slug}.md`, con NN = mayor número inicial de los `.md` de `--dir` + 1, en dos dígitos |
+| `--dir` | `docs` |
+| `--id` | slug del título sin tildes (`Guía rápida` → `guia-rapida`). Si ya existe, agrega `-2`, `-3`… |
+| `--subtitle` | vacío |
+| `--position` | `0` = al final; `1` = primero |
+| `--json` | `{action:"created", doc, position}` |
+
+Falla si el archivo ya existe (para eso está `add`), si `--id` está repetido, si `--file` no termina en `.md` o si queda fuera de la carpeta del proyecto. Si no puede guardar el índice, borra el `.md` que acaba de crear, así no queda un archivo huérfano.
+
+## mdocs delete <id>  (alias `del`)
+
+Quita la entrada del índice y borra el `.md`.
+
+| Flag | Default | |
+|---|---|---|
+| `-y, --yes` | `false` | No pide confirmación |
+| `--keep-file` | `false` | No borra el archivo (equivale a `remove`) |
+| `--json` | `false` | `{action:"deleted", doc, fileDeleted, brokenLinks:[{from,file,link}]}` |
+
+Antes de borrar muestra el archivo y los enlaces de otros documentos que apuntan a él, ya sea por ruta `.md` o por `/doc/{id}`, porque quedarán rotos. Después pregunta `[s/N]`. Cualquier respuesta distinta de `s`/`sí`/`y` cancela y sale con código 2. Solo borra archivos dentro de la carpeta del proyecto, y no borra las imágenes que use el documento. Si el `.md` ya no existía, solo quita la entrada.
+
+## mdocs add <archivo.md>
+
+Registra un documento existente en `docs.config.json`. Si el archivo no existe, lo crea con `# {title}`.
+
+| Flag | Default |
+|---|---|
+| `--id` | nombre del archivo sin número inicial, extensión ni tildes (`02-Guía.md` → `guia`) |
+| `--title` | primer `# ` del archivo; si no hay, el id con mayúscula inicial |
 | `--subtitle` | vacío |
 | `--position` | `0` = al final; `1` = primero |
 
 Falla si el archivo ya está registrado o si el id ya existe.
+
+## mdocs index
+
+Busca `.md` sin registrar en `--dir` (recursivo, en orden alfabético, ignorando carpetas ocultas) y los agrega al final, con id y título calculados igual que en `add`. Si un id se repite, le agrega `-2`, `-3`…
+
+| Flag | Default | |
+|---|---|---|
+| `--dir` | `docs` | Carpeta donde busca |
+| `--prune` | `false` | Además quita las entradas cuyo archivo ya no existe |
+| `--dry-run` | `false` | Muestra `+`/`-` sin escribir |
+| `--json` | `false` | `{added:[…], removed:[…], dryRun}` |
 
 ## mdocs remove <id>  (alias `rm`)
 

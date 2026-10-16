@@ -7,7 +7,8 @@ mdocs está pensado para que un agente (Claude Code, Codex, Cursor, scripts) pue
 ```bash
 mdocs context --json          # 1. entender: docs, títulos/anclas reales, diagramas, problemas
 # 2. editar docs/*.md
-mdocs add docs/nuevo.md --title "Nuevo" --position 2   # 3. registrar si hay archivo nuevo
+mdocs new "Nuevo" --position 2 --json   # 3. crear página (o mdocs index si escribiste el .md a mano)
+mdocs delete <id> --yes --json         #    borrar página: revisa brokenLinks en la respuesta
 mdocs check --json            # 4. validar (exit 1 = errores)
 mdocs build all --json        # 5. generar entregables y leer qué salió nativo o imagen
 mdocs export -o site --json   # 6. (opcional) sitio estático para publicar
