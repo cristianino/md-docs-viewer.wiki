@@ -18,11 +18,38 @@ internal/server/    HTTP, generación de PDF (chromedp) y draw.io
 ## Pruebas
 
 ```bash
-go vet ./...
-go test ./...
+gofmt -l . && go vet ./... && go test ./... && go run . check --strict
 ```
 
-`internal/docs` prueba enlaces, anclas y modos. `internal/pdfnav` prueba la codificación de strings PDF. `internal/server` prueba que el XML de draw.io sea válido y los modos de exportación.
+`internal/docs` prueba enlaces, anclas, modos, `[TOC]` y la lógica del índice. `internal/pdfnav` prueba la codificación de strings PDF. `internal/server` prueba que el XML de draw.io sea válido y los modos de exportación.
+
+## CI (`.github/workflows/ci.yml`)
+
+Corre en cada PR y en cada push a `master`. Los nombres de los jobs son los que aparecen como *checks* del PR:
+
+| Check | Qué valida |
+|---|---|
+| `formato, vet y go.mod` | `gofmt -l .` vacío, `go vet ./...`, `go mod tidy` sin cambios |
+| `test (ubuntu-latest)`, `test (windows-latest)`, `test (macos-latest)` | `go build ./...` y `go test ./...` (con `-race` en Linux) |
+| `prueba de punta a punta` | `check --strict` del repo; `init`, `new`, `index`, `delete`, `export`; `build all` con Chrome (PDF válido y al menos un diagrama nativo); `serve --base-path /docs --exports static`; `healthcheck`; el paquete de release no contiene `.go` |
+| `imágenes Docker` | build de `--target full` y `--target slim`; la imagen completa arranca, responde `/healthz` y genera un PDF dentro del contenedor |
+
+Para que sean obligatorios: *Settings → Branches → Add branch ruleset* (o *Branch protection rule*) para `master` → *Require status checks to pass* → agregar los seis checks.
+
+## Releases (`.github/workflows/release.yml`)
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0       # v1.0.0-rc1 → pre-release
+```
+
+1. Vuelve a correr todo el CI.
+2. `scripts/package.sh` arma un paquete por plataforma: linux, darwin y windows, cada uno en amd64 y arm64.
+3. Crea el GitHub Release con notas automáticas, los paquetes y `checksums.txt` (SHA-256).
+4. Publica las imágenes multi-arquitectura `ghcr.io/cristianino/mdocs:<versión>` / `:latest` (con Chromium) y `:<versión>-slim` / `:slim`.
+
+Contenido de cada paquete (`mdocs_<versión>_<os>_<arch>.tar.gz`, o `.zip` en Windows): binario `mdocs`/`mdocs.exe` con la versión fijada, `brand.config.json`, `docs.config.json`, `docs/`, `logo.svg`, `AGENTS.md`, `README.md`, `LICENSE`, `deploy/` e `INICIO.md`. **No incluye código fuente.** Las plantillas y Mermaid van dentro del binario, así que alcanza con descomprimir y correr `./mdocs serve`.
+
+Para generar un paquete en local: `scripts/package.sh v1.0.0 windows amd64` (deja el `.zip` en `release/`).
 
 ## Ramas y commits
 
