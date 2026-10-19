@@ -11,6 +11,8 @@ The README has the usage summary. The details are here:
 | [[Configuration]] | `brand.config.json`, `docs.config.json`, logo and colors |
 | [[Commands]] | Every command with its flags, defaults and the files it touches |
 | [[Viewer]] | General index, "On this page", `[TOC]` and URLs |
+| [[Search]] | Search box: titles → headings → content, highlighting, `search.json` |
+| [[Downloads]] | Downloadable files (Postman collections, specs…), PDF attachments |
 | [[PDF Export]] | How the PDF is built: bookmarks, table of contents, page numbers, links |
 | [[draw.io Export]] | Native shapes vs. images, by diagram type |
 | [[Deployment]] | Static site, VPS, Docker, AWS Lambda and server options |

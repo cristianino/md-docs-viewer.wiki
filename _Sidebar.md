@@ -6,6 +6,8 @@
 - [[Configuration]]
 - [[Commands]]
 - [[Viewer]]
+- [[Search]]
+- [[Downloads]]
 - [[PDF Export]]
 - [[draw.io Export]]
 - [[Deployment]]

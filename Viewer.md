@@ -4,7 +4,9 @@
 
 | Element | Where | Details |
 |---|---|---|
-| Sidebar | left | Documents in `docs.config.json` order, the **Índice general** link, and the download buttons. The buttons are hidden with `--exports off` or in an export without PDF/draw.io |
+| Sidebar | left | Search box, documents in `docs.config.json` order, the **Índice general** link, and the download buttons. The buttons are hidden with `--exports off` or in an export without PDF/draw.io |
+| Search | top of the sidebar | Results by document title, then headings, then content. `/` or `Ctrl+K` to focus. See [[Search]] |
+| Downloads | inside the `.md` | Relative links to non-`.md` files become download buttons. See [[Downloads]] |
 | General index | `/indice` | Every document with its `##` and `###` headings in two columns, plus a filter that searches titles and subtitles |
 | "On this page" | button at the top right | `##` and `###` headings of the current document. Only shown when there are two or more |
 | `[TOC]` | inside the `.md` | The document's table of contents, on the web and in the PDF |
@@ -39,7 +41,8 @@ Write `[TOC]` or `[[TOC]]`, case-insensitive, on a line of its own. It is replac
 | `/indice` | General index |
 | `/pdf`, `/drawio[?mode=image]` | Downloads (see [[Deployment]] for `--exports`) |
 | `/healthz` | `ok` |
-| `/files/...` | Project images |
+| `/files/...` | Project images and linked downloads (`.json` only if a document links it; `?download` forces the download). See [[Downloads]] |
+| `/search.json` | Search index. See [[Search]] |
 | `/print`, `/mermaid-export` | Internal pages Chrome uses to build the PDF and the draw.io file |
 
 With `--base-path`, every path gets the prefix, except `/healthz`.

@@ -74,6 +74,7 @@ Generates a static site with the PDF and the `.drawio` included. Flags and folde
 | Clean up entries without a file | `mdocs index --prune` | — | removes |
 | Unlist without deleting | `mdocs remove <id>` | — | removes |
 | Delete the page | `mdocs delete <id>` | **deletes** | removes |
+| Add a downloadable file | `mdocs attach <file> --doc <id>` | appends a link under `## Descargas` | — |
 
 ## mdocs new "&lt;title&gt;"
 
@@ -139,13 +140,41 @@ Prints `position id title file`, marking missing files with `!`. With `--json` i
 | Level | What it detects |
 |---|---|
 | error | Invalid config, empty or duplicate id, unreadable file |
-| warning | Missing `brand.config.json`, empty list, id with characters that are not URL-safe, document without title, link to an unregistered `.md`, missing anchor, missing image, unregistered `.md` inside `docs/` |
+| warning | Missing `brand.config.json`, empty list, id with characters that are not URL-safe, document without title, link to an unregistered `.md`, missing anchor, missing image, missing downloadable file, unregistered `.md` inside `docs/` |
 
 Links inside code blocks are ignored. With `--strict`, warnings also exit with code 1. With `--json` it prints `{ok, errors, warnings, issues:[{level,file,doc,message}]}`.
 
+## mdocs search &lt;text…&gt;
+
+Searches like the viewer's search box (see [[Search]]): first documents whose title or subtitle matches, then headings, then content. Case- and accent-insensitive; with several words, all must appear.
+
+| Flag | Default | |
+|---|---|---|
+| `--limit` | `20` | Maximum results; `0` = all |
+| `--json` | `false` | `{query, count, hits:[{tier, kind, docId, docTitle, heading, anchor, level, snippet}]}` |
+
+`tier` is `1` (title), `2` (heading) or `3` (content), and `kind` is `title`, `heading` or `content`. Link a result with `/doc/{docId}#{anchor}` or, from another `.md`, `{file}#{anchor}`. Exit code is 0 even without results.
+
+## mdocs attach &lt;file&gt;
+
+Adds a downloadable file (see [[Downloads]]).
+
+1. If the file is outside the project (or given as an absolute path), it is copied to `--dir`. If a file with the same name and content is already there, it is reused; if the content differs, the command fails.
+2. With `--doc`, a `- [title](path)` line is appended to that document under `## Descargas` (the section is created at the end if missing). If the document already links that path, nothing is written.
+3. Without `--doc`, it prints the Markdown link, relative to the project root.
+
+| Flag | Default | |
+|---|---|---|
+| `--doc` | — | Document id to add the link to |
+| `--title` | file name | Link text |
+| `--dir` | `docs/files` | Where external files are copied |
+| `--json` | `false` | `{file, copied, size, markdown, doc, linked}` |
+
+Folders and paths with hidden segments (`.something`) are rejected.
+
 ## mdocs context
 
-Summarizes the project for an agent: brand data; each document with its file, word count, headings and anchors (`#id`); diagrams with their type and how they export; unregistered files; and issues. Markdown by default, JSON with `--json`. See [[AI Agents]].
+Summarizes the project for an agent: brand data; each document with its file, word count, headings and anchors (`#id`), downloadable files (`files`); diagrams with their type and how they export; unregistered files; and issues. Markdown by default, JSON with `--json`. See [[AI Agents]].
 
 ## mdocs agents
 

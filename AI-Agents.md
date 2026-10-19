@@ -51,6 +51,8 @@ mdocs context --json                    # 1. understand: docs, real headings/anc
 # 2. edit docs/*.md
 mdocs new "New page" --position 2 --json   # 3. create a page (or mdocs index if you wrote the .md by hand)
 mdocs delete <id> --yes --json             #    delete a page: check brokenLinks in the response
+mdocs search "<text>" --json           #    find where a topic is already documented before writing it again
+mdocs attach <file> --doc <id> --json   #    add a downloadable file (Postman collection, spec…)
 mdocs check --json                      # 4. validate (exit 1 = errors)
 mdocs build all --json                  # 5. build deliverables and see which diagrams are native or images
 mdocs export -o site --json             # 6. (optional) static site to publish
